@@ -43,6 +43,8 @@ function M.complete_openai_base(options, context, callback)
     local headers = {
         ['Content-Type'] = 'application/json',
         ['Authorization'] = 'Bearer ' .. utils.get_api_key(options.api_key),
+        ['HTTP-Referer'] = 'https://github.com/milanglacier/minuet-ai.nvim',
+        ['X-Title'] = 'minuet-ai.nvim',
     }
     local args = utils.make_curl_args(options.end_point, headers, data_file)
 
@@ -133,6 +135,8 @@ function M.complete_openai_fim_base(options, get_text_fn, context, callback)
         ['Content-Type'] = 'application/json',
         ['Accept'] = 'application/json',
         ['Authorization'] = 'Bearer ' .. utils.get_api_key(options.api_key),
+        ['HTTP-Referer'] = 'https://github.com/milanglacier/minuet-ai.nvim',
+        ['X-Title'] = 'minuet-ai.nvim',
     }
 
     local transformed_data = {
